@@ -1,0 +1,15 @@
+# large intermediate / regenerable data (not needed to reproduce the tables)
+PC3_CL6/X1.npy
+PC3_CL6/sample_df_v3.csv
+PC3_CL6/sample_df_v3_imputed.csv
+PC3_CL6/X0_seed*.npy
+PC3_CL6/*.zip
+# raw ATP3 UFS files are user-provided, not distributed here
+**/raw_ufs/
+# python / run artifacts
+**/__pycache__/
+*.pyc
+*.log
+2_input_dataset/artifacts/
+PC3_CL6/X1_spiral7.npy
+*.zip
