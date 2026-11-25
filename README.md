@@ -5,13 +5,13 @@ part can be read and run on its own:
 
 ```
 repro/
-  1_integrated_dataset/   통합 데이터 생성: raw UFS files -> integrated dataset (Eq 1-2) + imputation
-  2_input_dataset/        입력 데이터셋 생성: outlier removal, preprocessing, PCA-K-means (X0) + spiral image (X1)
-  3_model/                학습 모델: dual-branch network (~4.0M params) + ablation variants
-  4_test/                 테스트: train 6 seeds and evaluate R2/RMSE/MAE on the held-out test set
+  1_integrated_dataset/   raw UFS files -> integrated dataset (Eq 1-2) + imputation
+  2_input_dataset/        outlier removal, preprocessing, PCA-K-means (X0) + spiral image (X1)
+  3_model/                dual-branch network (~4.0M params) + ablation variants
+  4_test/                 train 6 seeds and evaluate R2/RMSE/MAE on the held-out test set
   predictions/            released per-model predictions on the test set + verify_tables.py (Table 2/3)
   supplementary_experiments/  external-split generalization (Table S7) + feature-group ablation (Table S6) + paired tests
-  PC3_CL6/                dataset (released tensors + raw integrated CSV) shared by all stages
+  PC3_CL6/                dataset tensors (X0.npy, X1.npz, y.npy, ...) shared by all stages
   requirements.txt
 ```
 
@@ -27,7 +27,7 @@ Pipeline: **① integrated dataset → ② model inputs → ③ model → ④ tr
 ```
 raw UFS files
   └─[1_integrated_dataset]→ sample_df_v3_imputed.csv   (the "integrated dataset")
-       └─[2_input_dataset]→ X0.npy / X1.npy / y.npy     (PC3_CL6/)
+       └─[2_input_dataset]→ X0.npy / X1.npz / y.npy     (PC3_CL6/)
             └─[3_model] defines the network
                  └─[4_test]→ R2 / RMSE / MAE on the 348-sample test set
 ```

@@ -1,4 +1,4 @@
-# Stage 4 — 테스트 (train & evaluate)
+# Stage 4 — Train & evaluate
 
 Trains each variant over the six matched seeds and evaluates on the common
 held-out test set, in original units (g/L).

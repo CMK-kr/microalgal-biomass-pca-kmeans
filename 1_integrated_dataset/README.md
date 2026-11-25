@@ -1,4 +1,4 @@
-# Stage 1 — 통합 데이터 생성 (integrated dataset)
+# Stage 1 — Integrated dataset
 
 Raw ATP³ UFS files → one integrated, gap-filled dataset. Output:
 **`sample_df_v3_imputed.csv`** (the "integrated dataset" in the manuscript).

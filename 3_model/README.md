@@ -1,4 +1,4 @@
-# Stage 3 — 학습 모델 (model)
+# Stage 3 — Model
 
 The dual-branch network trained on the two representations from Stage 2.
 

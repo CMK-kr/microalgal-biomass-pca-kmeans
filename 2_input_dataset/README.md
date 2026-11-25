@@ -1,7 +1,7 @@
-# Stage 2 — 입력 데이터셋 생성 (model inputs)
+# Stage 2 — Model inputs
 
 Integrated dataset (`sample_df_v3_imputed.csv`) → the two model-ready tensors.
-Output: **`X0.npy`, `X1.npy`, `y.npy`** (+ `sample_ids.npy`, assignment CSVs) in
+Output: **`X0.npy`, `X1.npz`, `y.npy`** (+ `sample_ids.npy`, assignment CSVs) in
 `PC3_CL6/`.
 
 ```
