@@ -20,13 +20,18 @@ batch 32, MAE loss, Adam (lr = 5.15e-4). The spiral image `X1` (uint8 0–255) i
 divided by 255 to [0,1] before the model; `X0` is fed as-is. No post-prediction
 correction is applied. Results are written to `reproduce_results.csv`.
 
-## Expected (six-seed mean; DirectML training is non-deterministic, ±~0.01 R²)
+## Expected
 
-| variant | R² (mean ± SD) | best | RMSE (g/L) |
-|---------|----------------|------|------------|
-| x0 (representative sequence) | 0.779 ± 0.007 | 0.788 | 0.054 |
-| x1 (spiral image)            | 0.549 ± 0.043 | 0.595 | 0.077 |
-| **x0x1 (proposed)**          | **0.790 ± 0.012** | **0.814** | **0.052** |
+`reproduce.py` trains on the single bundled representation (`../PC3_CL6`), i.e. the
+manuscript's *fixed-representation* setting. The retrained proposed model reaches
+R² ≈ 0.790 (SD ≈ 0.005, best ≈ 0.80) — the fixed-representation value reported in
+the paper; the image-only `x1` ≈ 0.572 and the sequence-only `x0` ≈ 0.78. DirectML
+training is non-deterministic (±~0.01 R²).
+
+The headline six-seed means (proposed R² = 0.781 ± 0.015, x0 0.777 ± 0.008, x1
+0.572 ± 0.022) regenerate the representation per seed and are recomputed exactly —
+without training — from the released per-seed predictions in
+`../supplementary_experiments/paired_preds/` (see `../predictions/verify_tables.py`).
 
 RMSE follows RMSE² = (1 − R²)·Var(y), Var(y) = 0.01304 (common test vector). The
 held-out test split is never used for model or configuration selection.

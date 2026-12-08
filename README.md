@@ -44,19 +44,35 @@ A GPU is recommended for stages 3-4 (CPU training is slow). The manuscript used
 TensorFlow 2.10 with DirectML on an RTX 4090; training is non-deterministic
 (±~0.01 R²).
 
-## Quick reproduce (stage 4 only)
+## Reproduce the paper's numbers
+
+**Exact, no training.** The manuscript's six-seed means are recomputed directly
+from the released per-seed predictions in `supplementary_experiments/paired_preds/`
+(and `per_seed_r2.csv`):
+
+| variant | R² (mean ± SD) | best | RMSE (g/L) |
+|---------|----------------|------|------------|
+| x0 (representative sequence) | 0.777 ± 0.008 | 0.788 | 0.054 |
+| x1 (spiral image)            | 0.572 ± 0.022 | 0.595 | 0.075 |
+| **x0x1 (proposed)**          | **0.781 ± 0.015** | **0.806** | **0.053** |
+
+Each variant's PCA–K-means representation is regenerated per seed, so the ±SD
+includes representation-seed variation. `predictions/verify_tables.py` recomputes
+the single representative run per model (proposed R² = 0.789) next to these means.
+
+**Retrain (stage 4).**
 ```
 cd 4_test
 python reproduce.py            # uses ../PC3_CL6 by default
 ```
-Trains `x0`, `x1` and `x0x1` (proposed) over six matched seeds and prints
-R²/RMSE/MAE on the 348-sample test vector. Expected six-seed means:
-
-| variant | R² (mean ± SD) | best | RMSE (g/L) |
-|---------|----------------|------|------------|
-| x0 (representative sequence) | 0.779 ± 0.007 | 0.788 | 0.054 |
-| x1 (spiral image)            | 0.549 ± 0.043 | 0.595 | 0.077 |
-| **x0x1 (proposed)**          | **0.790 ± 0.012** | **0.814** | **0.052** |
+`reproduce.py` retrains `x0`, `x1` and `x0x1` on the single bundled representation
+(`PC3_CL6`) over six seeds — the manuscript's *fixed-representation* setting. The
+retrained proposed model therefore reproduces the fixed-representation value
+reported in the paper, R² ≈ 0.790 (SD ≈ 0.005), rather than the headline
+R² = 0.781 ± 0.015, which additionally averages over representation seeds
+(regenerated per seed; those tensors are regenerable from stages 1–2 and are not
+bundled). The image-only `x1` is representation-independent (≈ 0.572 either way).
+Training is non-deterministic (±~0.01 R²).
 
 RMSE follows RMSE² = (1 − R²)·Var(y), Var(y) = 0.01304 (common test vector).
 

@@ -28,12 +28,12 @@ TABLE2 = [
     ("tcn",              "Temporal convolutional network",  "0.729 ± 0.010"),
     ("cnnattn",          "CNN + attention",                 "0.631 ± 0.048"),
     ("transformer",      "Transformer",                     "0.677 ± 0.015"),
-    ("proposed",         "Proposed model",                  "0.790 ± 0.012"),
+    ("proposed",         "Proposed model",                  "0.781 ± 0.015"),
 ]
 TABLE3 = [
-    ("x0",               "Representative sequence only",    "0.779 ± 0.007"),
-    ("x1",               "Spiral image only",               "0.549 ± 0.043"),
-    ("proposed",         "Proposed model",                  "0.790 ± 0.012"),
+    ("x0",               "Representative sequence only",    "0.777 ± 0.008"),
+    ("x1",               "Spiral image only",               "0.572 ± 0.022"),
+    ("proposed",         "Proposed model",                  "0.781 ± 0.015"),
 ]
 
 

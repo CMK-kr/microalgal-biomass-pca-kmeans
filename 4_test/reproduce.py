@@ -7,8 +7,13 @@ RMSE and MAE in original units (g/L) on the 348-sample test vector.
 
     python reproduce.py --data-dir <DATA> [--variants x0x1 x0 x1]
 
-Expected (six-seed mean, DirectML/GPU seed noise +/- ~0.01):
-    x0    R2 ~ 0.779 ,  x1 ~ 0.549 ,  x0x1 (proposed) ~ 0.790  (best ~0.81)
+Trains on the single bundled representation (PC3_CL6), i.e. the fixed-representation
+setting. Expected (DirectML/GPU seed noise +/- ~0.01):
+    x1 ~ 0.572 ,  x0 ~ 0.78 ,  x0x1 (proposed) ~ 0.790  (SD ~0.005; the
+    fixed-representation value reported in the paper).
+The headline six-seed R2 = 0.781 +/- 0.015 regenerates the representation per seed
+and is recomputed from the released per-seed predictions (see
+../predictions/verify_tables.py and ../supplementary_experiments/paired_preds/).
 """
 import argparse
 import os
